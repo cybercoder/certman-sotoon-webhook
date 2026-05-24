@@ -1,0 +1,15 @@
+apiVersion: apiregistration.k8s.io/v1
+kind: APIService
+metadata:
+  name: v1alpha1.acme.dns.sotoon.ir
+  labels:
+    app: cm-sotoon-webhook
+spec:
+  group: acme.dns.sotoon.ir
+  insecureSkipTLSVerify: true
+  groupPriorityMinimum: 1000
+  versionPriority: 15
+  service:
+    name: cm-sotoon-webhook
+    namespace: cert-manager
+  version: v1alpha1

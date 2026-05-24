@@ -1,0 +1,47 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: cm-sotoon-webhook
+  namespace: cert-manager
+  labels:
+    app: cm-sotoon-webhook
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: cm-sotoon-webhook
+  template:
+    metadata:
+      labels:
+        app: cm-sotoon-webhook
+    spec:
+      imagePullSecrets:
+        - name: reg-pegah-credit
+      serviceAccount: cm-sotoon-webhook
+      serviceAccountName: cm-sotoon-webhook
+      containers:
+        - name: cm-sotoon-webhook
+          imagePullPolicy: Always
+          image: <docker image>
+          args:
+            - --tls-cert-file=/tls/tls.crt
+            - --tls-private-key-file=/tls/tls.key
+            # - --v=5
+          # envFrom:
+          #   - configMapRef:
+          #       name: cm-sotoon-webhook
+          resources:
+            requests:
+              memory: "16Mi"
+              cpu: "20m"
+            limits:
+              memory: "128Mi"
+              cpu: "200m"
+          volumeMounts:
+            - name: tls-volume
+              mountPath: /tls
+              readOnly: true
+      volumes:
+        - name: tls-volume
+          secret:
+            secretName: cm-sotoon-webhook-tls

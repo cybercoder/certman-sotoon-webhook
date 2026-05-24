@@ -1,0 +1,26 @@
+apiVersion: cert-manager.io/v1
+kind: ClusterIssuer
+metadata:
+  name: selfsigned-issuer
+spec:
+  selfSigned: {}
+---
+apiVersion: cert-manager.io/v1
+kind: ClusterIssuer
+metadata:
+  name: sotoon
+spec:
+  acme:
+    email: <your_email>
+    privateKeySecretRef:
+      name: sotoon-letsencrypt-key
+    server: https://acme-v02.api.letsencrypt.org/directory
+    solvers:
+      - dns01:
+          cnameStrategy: None
+          webhook:
+            groupName: acme.dns.sotoon.ir
+            solverName: sotoon-acme
+            config:
+              namespace: <your_namespace_in_sotoondelievery>
+              token: <yout_token>
